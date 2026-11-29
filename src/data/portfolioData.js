@@ -15,7 +15,7 @@ export const PROFILE = {
   whatsapp: "+62 878-7115-8404",
   location: "Bekasi, Jawa Barat",
   github: "https://github.com/Silenttt8",
-  linkedin: "https://linkedin.com/in/rayhandandy",
+  linkedin: "https://www.linkedin.com/in/rayhan-dandy-r-058a63449",
   instagram: "https://www.instagram.com/dandyrayhan_/",
   cvUrl: "CV-Rayhan-Dandy-Ramadiansyah.pdf?v=2",
   spotifyPlaylistId: "48NGluouXyjFOZvO3jXz2O", // Playlist Spotify Rayhan Dandy
