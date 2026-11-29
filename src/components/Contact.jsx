@@ -27,6 +27,12 @@ const Contact = () => {
     });
 
     try {
+      const waktuWIB = `${new Intl.DateTimeFormat('id-ID', {
+        dateStyle: 'full',
+        timeStyle: 'short',
+        timeZone: 'Asia/Jakarta',
+      }).format(new Date())} WIB`;
+
       const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -34,6 +40,7 @@ const Contact = () => {
           name: form.name,
           email: form.email,
           message: form.message,
+          waktu: waktuWIB,
           _replyto: form.email,
           _subject: `Pesan baru dari portfolio — ${form.name}`,
           _template: 'table',
