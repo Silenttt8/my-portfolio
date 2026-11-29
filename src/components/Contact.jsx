@@ -45,8 +45,13 @@ const Contact = () => {
       }
       setSent(true);
       setForm({ name: '', email: '', message: '' });
-    } catch {
-      setError('Pesan gagal terkirim. Coba lagi, atau hubungi langsung lewat email/WhatsApp di samping.');
+    } catch (err) {
+      const msg = err?.message || '';
+      if (msg.toLowerCase().includes('activation')) {
+        setError('Form belum diaktifkan. Cek inbox/spam rayhandandyy1@gmail.com lalu klik "Activate Form" dari FormSubmit.');
+      } else {
+        setError('Pesan gagal terkirim. Coba lagi, atau hubungi langsung lewat email/WhatsApp di samping.');
+      }
     } finally {
       setSending(false);
     }
