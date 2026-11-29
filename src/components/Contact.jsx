@@ -10,12 +10,14 @@ const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     setSending(true);
+    setError('');
 
     gsap.to(btnRef.current, {
       scale: 0.95,
@@ -24,11 +26,30 @@ const Contact = () => {
       repeat: 1,
     });
 
-    setTimeout(() => {
-      setSending(false);
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          _replyto: form.email,
+          _subject: `Pesan baru dari portfolio — ${form.name}`,
+          _template: 'table',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false || data.success === 'false') {
+        throw new Error(data.message || 'Gagal mengirim pesan');
+      }
       setSent(true);
       setForm({ name: '', email: '', message: '' });
-    }, 1500);
+    } catch {
+      setError('Pesan gagal terkirim. Coba lagi, atau hubungi langsung lewat email/WhatsApp di samping.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -137,6 +158,8 @@ const Contact = () => {
                     required
                   />
                 </div>
+
+                {error && <p className="form-error">{error}</p>}
 
                 <button ref={btnRef} type="submit" className="form-submit" disabled={sending}>
                   {sending ? (
